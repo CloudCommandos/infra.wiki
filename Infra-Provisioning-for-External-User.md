@@ -1,4 +1,8 @@
 ### K8s Initial Setup
+1. To allow external users to access our K8s cluster, the public IP of the master node must be passed in as extra Subject Alternative Names for the generation of Api Server certificate. E.g. run the following kubeadm init when using Flannel:
+```bash
+kubeadm init --pod-network-cidr=10.244.0.0/16 --apiserver-advertise-address=<MasterInternalIpAddress> --apiserver-cert-extra-sans=<MasterPublicIpAddress>
+```
 
 ### K8s Role Based Access Control
 1. Refer to [Create K8s Cluster User](https://docs.bitnami.com/kubernetes/how-to/configure-rbac-in-your-kubernetes-cluster/#use-case-1-create-user-with-limited-namespace-access) and create namespace, user account, roles, cluster roles, role bindings, and cluster role bindings where appropriate for the external user.
