@@ -1,5 +1,5 @@
 ### K8s Initial Setup
-1. To allow external users to access our K8s cluster, the public IP of the master node must be passed in as extra Subject Alternative Names for the generation of Api Server certificate. E.g. run the following kubeadm init when using Flannel:
+1. To allow external users to access our K8s cluster, the public IP of the master node must be passed in as extra Subject Alternative Names when the cluster is first initialized for the generation of Api Server certificate to allow access through public IP. E.g. run the following kubeadm init when using Flannel:
 ```bash
 kubeadm init --pod-network-cidr=10.244.0.0/16 --apiserver-advertise-address=<MasterInternalIpAddress> --apiserver-cert-extra-sans=<MasterPublicIpAddress>
 ```
